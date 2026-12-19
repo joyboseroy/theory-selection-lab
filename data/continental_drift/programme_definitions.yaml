@@ -1,0 +1,78 @@
+# Programme definitions and OpenAlex queries for the continental drift episode.
+# The OpenAlex layer is read-only observation. Nothing here feeds evidence_events.csv.
+
+programmes:
+  P_fixist:
+    role: incumbent
+    claim: Continents have kept essentially fixed positions; large vertical motions, land bridges and Earth contraction account for geological observations.
+    discourse_phrases:        # to be confirmed against the actual literature before freezing
+      - "permanence of continents"
+      - "land bridge"
+      - "land bridges"
+      - "contraction theory"
+      - "geosyncline"
+  P_mobilist:
+    role: alternative_1
+    claim: Continents have moved laterally relative to one another over geological time.
+    discourse_phrases:
+      - "continental drift"
+      - "continental displacement"
+      - "polar wandering"
+      - "polar wander"
+  P_spreading:
+    role: alternative_2
+    claim: Ocean floor is created at ridges and moves laterally away from them.
+    discourse_phrases:
+      - "sea-floor spreading"
+      - "seafloor spreading"
+      - "sea floor spreading"
+      - "oceanic ridge"
+      - "mid-ocean ridge"
+      - "mid-oceanic ridge"
+  P_plate:
+    role: alternative_3
+    claim: The outer layer of the Earth is divided into rigid blocks whose relative motions explain ocean-floor, seismic and tectonic observations.
+    discourse_phrases:
+      - "plate tectonics"
+      - "lithospheric plate"
+      - "lithospheric plates"
+      - "transform fault"
+      - "transform faults"
+      - "plate boundary"
+      - "plate boundaries"
+      - "subduction"
+
+# Terms deliberately NOT used alone because they are ambiguous across fields:
+ambiguous_terms_excluded:
+  - plate
+  - ridge
+  - magnetic anomalies   # use only inside a phrase with ocean / ridge / marine
+  - reversal
+
+openalex_queries:
+  corpus_window: [1920, 1985]
+  episode_window: [1955, 1975]
+  filters:
+    language: en
+    types: [article, review, book, book-chapter]
+  per_programme_counts_by_year: true   # group_by year on each programme's discourse_phrases
+  coverage_audit_done_2026-12-19:
+    note: >
+      Combined phrase query (continental drift / sea-floor spreading / seafloor
+      spreading / plate tectonics) returned 7,995 works for 1920-1985. Before 1960
+      the count is roughly 5 to 45 works per year; it reaches 98 in 1966, 311 in 1970.
+      For 1960-1975 about 1,611 of roughly 3,270 matching works (about half) carry
+      reference lists. Citation structure is therefore a noisier secondary observable.
+
+observables:
+  primary_discourse:
+    - D_share_by_year       # share of matching works per programme vocabulary per year
+    - D_onset               # first year a programme's phrase share exceeds a pre-set threshold
+  secondary_citation:
+    - C_cross_citation      # citations from works in one programme vocabulary to another, where reference lists exist
+    - C_incumbent_to_alternative
+  derived:
+    - persistence           # years from first coded severity>=2 event against the incumbent to discourse transition
+    - abruptness            # years for the incumbent share to fall from 75% to 25% of its peak (thresholds frozen in advance)
+    - evidence_to_discourse_lag
+  thresholds_frozen: false  # fill and commit BEFORE any trajectory is computed
