@@ -69,3 +69,12 @@ def test_load_and_validate_raises_on_bad_file(tmp_path):
     bad.write_text(",".join(COLUMNS) + "\nT01,core,notayear,,t,d,p,candidate_unverified,,,,,,,,,,,\n")
     with pytest.raises(RegisterError):
         load_and_validate(bad)
+
+
+def test_source_audit_matches_register():
+    import csv
+    audit = REGISTER.parent / "source_audit.csv"
+    with open(audit, newline="", encoding="utf-8") as handle:
+        audit_ids = [row["event_id"] for row in csv.DictReader(handle)]
+    _, rows = load_register(REGISTER)
+    assert audit_ids == [row["event_id"] for row in rows]

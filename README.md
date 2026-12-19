@@ -20,7 +20,7 @@ I picked continental drift for practical reasons. It is the standard example in 
 
 Three rules, one body of evidence.
 
-1. **Falsification (Popper).** A theory is rejected when a serious, independent result contradicts it and a rival with more testable content is available. Rescuing a theory with an auxiliary assumption earns no credit.
+1. **Falsification (Popper).** A theory is rejected when a serious, independent result contradicts it and a rival with more testable content is available. In my version, rescuing a theory with an auxiliary assumption earns no credit. That last part is my reading of Popper's rule against ad hoc rescue, and other readings are possible.
 2. **Crisis (Kuhn).** The incumbent absorbs anomalies without any change in confidence until they pile up past a threshold. Only then does the field become open to an alternative, and when it moves, it moves in a jump.
 3. **Research programmes (Lakatos).** Programmes are scored on whether they predict new facts or only patch old failures. A programme is abandoned when a rival has been progressive and it has been degenerating for long enough, so change is gradual and the two coexist.
 
@@ -58,13 +58,16 @@ Computational and agent-based models of scientific change already exist, for exa
 
 ## Where things stand
 
-Early. Nothing has been run.
+Early. No scientific results have been generated yet. The repository holds the research design, candidate historical events, source notes, validation code and a draft model specification. The only thing run so far is the software tests, plus one coverage check of OpenAlex (how many works exist per year). I have not looked at any phrase or citation trajectories, and I will not before the register, rules and predictions are frozen.
 
 - The research question and the episode are fixed.
 - The register has 35 candidate events, 23 core and 12 optional. All are marked unverified and none is coded.
 - I have read about twenty of the source papers and written neutral notes on them in `data/continental_drift/source_checks.md`. Several are still missing; `reading_list.md` has the full list.
 - Most of the incumbent-side events (the objections and failed tests, as opposed to the successes of the new idea) are candidates only. Simpson 1943, du Toit 1944, Longwell 1944 and Jeffreys 1929 have been read. At least five confirmed events are needed before freezing.
-- The model rules exist as a draft in `docs/MODEL_SPECS.md` and need review.
+- The model rules exist as a draft in `docs/MODEL_SPECS.md`. Every parameter is a choice of mine, run over a fixed grid, and the spec says so. It needs review, and an independent implementation, before it is frozen.
+- `data/continental_drift/source_audit.csv` records, for each candidate event, whether the source has been found, the date checked, and a keep, merge or drop decision.
+
+Each freeze (register, rules, predictions) will be tagged here and also deposited on Zenodo or OSF, so the date of each freeze is recorded by someone other than me. Corrections after a freeze get a new version (for example `register-v1.1`) with a written reason, never a silent edit.
 
 Steps still to do, in order: finish reading and verifying the sources, find a second coder, code and adjudicate, freeze the register (tag `register-v1`), review and freeze the rules (`models-v1`), fill the predictions table (`predictions-v1`), and only then run the OpenAlex comparison and the sensitivity analysis. A systematic related-work search should happen before any claim of novelty.
 

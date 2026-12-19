@@ -1,0 +1,36 @@
+event_id,primary_located,date_verified,what_happened,qualifies_as_event,atomic,decision,notes
+E01,,,,,,,
+E02,,,,,,,original book edition not found
+E03a,,,,,,,check atomicity: may need splitting by author
+E03b,,,,,,,check atomicity: other authors still to be named
+E03c,,,,,,,"second edition (1929) in hand, first edition not"
+E04,,,,,,,symposium bundles fifteen papers: reduce to one finding or split
+E05,,,,,,,
+E06,,,,,,,
+E07,yes,,,,,,
+E08,,,,,,,
+E09,,,,,,,
+E10,,,,,,,"description from memory, source not in hand"
+E11,yes,,,,,,
+E12,yes,,,,,,
+E13,yes,,,,,,"abstract only available, kept in core by decision"
+E14,yes,,,,,,
+E15,yes,,,,,,
+E16,,,,,,,
+E17,,,,,,,
+E18,yes,,,,,,
+E19,yes,,,,,,
+E20,,,,,,,
+E21,yes,,,,,,
+E22,yes,,,,,,
+E23,yes,,,,,,
+E24,,,,,,,
+E25,,,,,,,
+E26,,,,,,,
+E27,,,,,,,not read
+E28,yes,,,,,,
+E29,,,,,,,not read
+E30,yes,,,,,,
+E31,,,,,,,not read
+E32,yes,,,,,,
+E33,yes,,,,,,

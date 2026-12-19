@@ -86,3 +86,15 @@ Leave "Observed" empty until step 4. A prediction that cannot differ between the
 ## 9. Model interface (for later)
 
 Each model takes the frozen register in date order and returns a time series of its confidence in each programme. Parameters come from the written rule (for example an anomaly threshold for the Kuhn rule), are set before looking at OpenAlex, and are not fitted to this episode. With one quantitative episode, results are a comparative case study, not a general test of the philosophies.
+
+## 10. Source audit before coding
+
+Before anyone codes, every candidate event goes through the audit recorded in `source_audit.csv`: primary source located, date verified, what happened (in your own words), whether it qualifies as an evidence event, whether it is atomic, and a decision (keep, merge, drop). An event is atomic if it reports one finding or one objection. An event that bundles several (for example a symposium) should be split or reduced to the one finding the register needs. Two events that report the same finding should be merged.
+
+## 11. Corrections after a freeze
+
+After `register-v1`, historical data are not changed because a model gave an inconvenient result. A correction creates a new version (`register-v1.1` for a fix, `register-v2` for a restructure), with the reason, the rows changed and the date written in `CHANGELOG.md`. Results are reported against the version they used.
+
+## 12. External record of each freeze
+
+Each tag (`register-v1`, `models-v1`, `predictions-v1`) is also deposited as a dated snapshot on Zenodo or OSF, so the order of the freezes can be checked independently of the repository.
